@@ -1,11 +1,12 @@
 // Finishes the build: page text goes into dist/index.html so it shows before JavaScript loads,
 // plus the link-preview and search details. Link previews need the full site address:
-// Vercel supplies it; elsewhere run `SITE_URL=https://example.com npm run build`.
+// Netlify and Vercel supply it; elsewhere run `SITE_URL=https://example.com npm run build`.
 import { readFile, rm, writeFile } from 'node:fs/promises'
 import { render } from '../dist-ssr/entry-server.js'
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const site = (process.env.SITE_URL || (host ? `https://${host}` : '')).replace(/\/+$/, '')
+const netlify = process.env.NETLIFY ? process.env.URL : ''
+const site = (process.env.SITE_URL || netlify || (host ? `https://${host}` : '')).replace(/\/+$/, '')
 const title = 'Sakthivel Vellaidurai | Hospital project consultancy'
 const description = 'Hospitals, managed from first drawing to handover. Four hospital projects and 834 beds across India and Oman.'
 const person = {

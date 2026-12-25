@@ -1,0 +1,6 @@
+{
+  // Cloudflare: publish the finished dist folder as it is, with no extra build step.
+  "name": "sakthivel-vellaidurai",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" }
+}

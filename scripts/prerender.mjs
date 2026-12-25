@@ -1,12 +1,11 @@
 // Finishes the build: page text goes into dist/index.html so it shows before JavaScript loads,
 // plus the link-preview and search details. Link previews need the full site address:
-// Netlify and Vercel supply it; elsewhere run `SITE_URL=https://example.com npm run build`.
+// Change LIVE when the site gets its own domain, or run `SITE_URL=https://example.com npm run build`.
 import { readFile, rm, writeFile } from 'node:fs/promises'
 import { render } from '../dist-ssr/entry-server.js'
 
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const netlify = process.env.NETLIFY ? process.env.URL : ''
-const site = (process.env.SITE_URL || netlify || (host ? `https://${host}` : '')).replace(/\/+$/, '')
+const LIVE = 'https://sakthivel-vellaidurai.cloudyard.workers.dev'
+const site = (process.env.SITE_URL || LIVE).replace(/\/+$/, '')
 const title = 'Sakthivel Vellaidurai | Hospital project consultancy'
 const description = 'Hospitals, managed from first drawing to handover. Four hospital projects and 834 beds across India and Oman.'
 const person = {
@@ -48,4 +47,4 @@ await writeFile(new URL('index.html', dist), html)
 await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
 if (site) await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}/</loc></url></urlset>\n`)
 await rm(new URL('../dist-ssr', import.meta.url), { recursive: true })
-console.log(`Prerendered dist/index.html${site ? ` for ${site}` : '. No SITE_URL set, so link previews will not show an image yet.'}`)
+console.log(`Prerendered dist/index.html for ${site}`)
